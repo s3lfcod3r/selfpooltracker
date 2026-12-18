@@ -1580,7 +1580,7 @@ function renderTable() {
     tb.innerHTML=`<tr><td colspan="11" class="no-data">${t('meas_empty')}</td></tr>`; return;
   }
   tb.innerHTML = measurements.map((m,i)=>{
-    const haP=!isNaN(m.ph)&&m.ph!=null, haC=!isNaN(m.cl)&&m.cl!=null, haM=!isNaN(m.mv)&&m.mv!=null;
+    const haP=m.ph!=null, haC=m.cl!=null, haM=m.mv!=null;
     const ps=haP?phS(m.ph):null, cs=haC?clS(m.cl):null, ms=haM?mvS(m.mv):null;
     const [oc,ok]=[ps,cs,ms].filter(Boolean).length ? overall(ps||'ok',cs||'ok',ms||'ok') : ['',''];
     const ds=m.date?new Date(m.date+'T12:00:00').toLocaleDateString('de-DE'):'–';
@@ -1589,7 +1589,7 @@ function renderTable() {
     const rec=(haP||haC||haM)?buildRec(ps||'ok',cs||'ok',ms||'ok',m.ph,m.cl,m.mv,vol):'–';
     return `<tr>
       <td class="dc" data-label="${t('col_date')}">${ds}${ts}</td>
-      <td data-label="${t('col_temp')}">${!isNaN(m.temp)&&m.temp!==''?m.temp+' °C':'<span class="dash">–</span>'}</td>
+      <td data-label="${t('col_temp')}">${m.temp!=null?m.temp+' °C':'<span class="dash">–</span>'}</td>
       <td data-label="pH">${haP?m.ph.toFixed(2):'<span class="dash">–</span>'}</td>
       <td data-label="${t('col_cl')}">${haC?m.cl.toFixed(2)+' mg/l':'<span class="dash">–</span>'}</td>
       <td data-label="Redox">${haM?Math.round(m.mv)+' mV':'<span class="dash">–</span>'}</td>
@@ -1683,9 +1683,9 @@ function exportCSV() {
   const h='Date;Time;Temp;pH;Chlorine (mg/l);Redox (mV);pH Status;Cl Status;MV Status;Volume (L)\n';
   const rows=measurements.map(m=>{
     return[m.date,m.time??'',m.temp??'',m.ph??'',m.cl??'',m.mv??'',
-      !isNaN(m.ph)?{ok:'OK',warn:'Check',crit:'Critical'}[phS(m.ph)]:'',
-      !isNaN(m.cl)?{ok:'OK',warn:'Check',crit:'Critical'}[clS(m.cl)]:'',
-      !isNaN(m.mv)?{ok:'OK',warn:'Check',crit:'Critical'}[mvS(m.mv)]:'',
+      m.ph!=null?{ok:'OK',warn:'Check',crit:'Critical'}[phS(m.ph)]:'',
+      m.cl!=null?{ok:'OK',warn:'Check',crit:'Critical'}[clS(m.cl)]:'',
+      m.mv!=null?{ok:'OK',warn:'Check',crit:'Critical'}[mvS(m.mv)]:'',
       m.vol??''].join(';');
   }).join('\n');
   const csv='﻿'+h+rows;
@@ -1804,6 +1804,8 @@ function toast(msg,err=false){
 ═══════════════════════════════════════════════════════════ */
 function poolCfg(){return{form:document.getElementById('pool-form').value,l:document.getElementById('pool-l').value,b:document.getElementById('pool-b').value,h:document.getElementById('pool-h').value,fill:document.getElementById('pool-fill').value,pump:document.getElementById('pump-rate').value};}
 
+function numOrNull(v){ if(v==null||v==='') return null; const n=Number(v); return Number.isFinite(n)?n:null; }
+
 function applyData(d){
   if(d.pool){
     document.getElementById('pool-form').value=d.pool.form||'oval';
@@ -1819,11 +1821,11 @@ function applyData(d){
   measurements=(Array.isArray(d.measurements)?d.measurements:[]).map(m=>({
     date:typeof m.date==='string'?m.date.replace(/[^0-9-]/g,'').slice(0,10):'',
     time:typeof m.time==='string'?m.time.replace(/[^0-9:]/g,'').slice(0,5):'',
-    temp:Number(m.temp),
-    ph:Number(m.ph),
-    cl:Number(m.cl),
-    mv:Number(m.mv),
-    vol:Number(m.vol)
+    temp:numOrNull(m.temp),
+    ph:numOrNull(m.ph),
+    cl:numOrNull(m.cl),
+    mv:numOrNull(m.mv),
+    vol:numOrNull(m.vol)
   }));
   if(d.lang && TR[d.lang]){ lang=d.lang; const sel=document.getElementById('lang-select'); if(sel) sel.value=lang; document.documentElement.lang=lang; }
   applyTr(); onShape(); calcVol(); renderTable(); prefillPumpTemp(); calcPump();
