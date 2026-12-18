@@ -1412,6 +1412,7 @@ let lang = 'de';
 let poolVol = 0;
 let measurements = [];
 let fileHandle = null;
+let _saveTimer = null;
 // File System Access API is desktop-only — never available on Android (APK or
 // mobile browser), even if a partial shim exists. Gate all file features on this.
 const HAS_FS = !!window.showOpenFilePicker && !/Android/i.test(navigator.userAgent || '');
@@ -1782,15 +1783,20 @@ async function tryRestore(){
 }
 
 async function writeFile(){
-  if(!fileHandle)return;
+  if(!fileHandle) return true;
   try{
     const w=await fileHandle.createWritable();
     await w.write(JSON.stringify({pool:poolCfg(),measurements,lang},null,2));
     await w.close();
-  }catch(e){toast(t('toast_err'),true);}
+    return true;
+  }catch(e){ toast(t('toast_err'),true); return false; }
 }
 
-async function manualSave(){await writeFile();toast(t('toast_saved'));}
+async function manualSave(){
+  if(_saveTimer){ clearTimeout(_saveTimer); _saveTimer=null; }
+  const ok = await writeFile();
+  if(ok) toast(t('toast_saved'));
+}
 
 function toast(msg,err=false){
   const el=document.getElementById('toast');
@@ -1833,8 +1839,11 @@ function applyData(d){
 
 function saveData(){
   const data={pool:poolCfg(),measurements,lang};
-  localStorage.setItem('selfpooltracker_v1',JSON.stringify(data));
-  if(fileHandle) writeFile().then(()=>toast(t('toast_saved')));
+  try{
+    localStorage.setItem('selfpooltracker_v1',JSON.stringify(data));
+  }catch(e){ toast(t('toast_err'),true); }
+  // File-Write entfernt: Datei-Updates laufen nur noch ueber manualSave()
+  // (Debounce gegen Race Condition bei createWritable auf jeder Eingabe).
 }
 
 /* ═══════════════════════════════════════════════════════════
