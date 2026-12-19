@@ -224,7 +224,7 @@ footer a{color:var(--self-teal);text-decoration:none}
 <header>
   <div class="logo">
     <img src="logo/shield.png" alt="" onerror="this.style.display='none'">
-    <div class="logo-wm"><span class="s">Self</span><span class="n">PoolTracker</span></div>
+    <h1 class="logo-wm"><span class="s">Self</span><span class="n">PoolTracker</span></h1>
   </div>
   <div class="header-r">
     <div class="vol-pill">
@@ -266,7 +266,7 @@ footer a{color:var(--self-teal);text-decoration:none}
   </div>
 </div>
 
-<div class="content">
+<main class="content">
 
 <!-- ══════════════════════ TAB: POOL INFO ══════════════════════ -->
 <div id="t-pool" class="tab active">
@@ -276,7 +276,7 @@ footer a{color:var(--self-teal);text-decoration:none}
     <div class="g3">
 
       <div class="field">
-        <label data-t="lbl_shape">Poolform</label>
+        <label for="pool-form" data-t="lbl_shape">Poolform</label>
         <select id="pool-form" onchange="onShape()">
           <option value="oval"  data-t="shape_oval">Oval / Ellipse</option>
           <option value="round" data-t="shape_round">Rund / Kreis</option>
@@ -285,22 +285,22 @@ footer a{color:var(--self-teal);text-decoration:none}
       </div>
 
       <div class="field" id="fld-l">
-        <label id="lbl-l" data-t="lbl_length">Länge (cm)</label>
+        <label id="lbl-l" for="pool-l" data-t="lbl_length">Länge (cm)</label>
         <input type="number" id="pool-l" value="260" oninput="onLChange()">
       </div>
 
       <div class="field" id="fld-b">
-        <label id="lbl-b" data-t="lbl_width">Breite (cm)</label>
+        <label id="lbl-b" for="pool-b" data-t="lbl_width">Breite (cm)</label>
         <input type="number" id="pool-b" value="160" oninput="calcVol()">
       </div>
 
       <div class="field">
-        <label data-t="lbl_height">Höhe (cm)</label>
+        <label for="pool-h" data-t="lbl_height">Höhe (cm)</label>
         <input type="number" id="pool-h" value="65" oninput="calcVol()">
       </div>
 
       <div class="field">
-        <label data-t="lbl_fill">Füllstand (%)</label>
+        <label for="pool-fill" data-t="lbl_fill">Füllstand (%)</label>
         <input type="number" id="pool-fill" value="80" min="40" max="100" oninput="calcVol()">
       </div>
 
@@ -345,12 +345,12 @@ footer a{color:var(--self-teal);text-decoration:none}
   <div class="card">
     <div class="ct"><span class="ac">➕</span> <span data-t="meas_add">NEUER MESSWERT</span></div>
     <div class="gauto">
-      <div class="field"><label data-t="lbl_date">Datum</label><input type="date" id="m-date"></div>
-      <div class="field"><label data-t="lbl_time">Uhrzeit</label><input type="time" id="m-time"></div>
-      <div class="field"><label data-t="lbl_temp">Temp (°C)</label><input type="number" id="m-temp" step="0.1" placeholder="22.5"></div>
-      <div class="field"><label>pH</label><input type="number" id="m-ph" step="0.01" placeholder="7.40"></div>
-      <div class="field"><label data-t="lbl_cl">Chlor (mg/l)</label><input type="number" id="m-cl" step="0.01" placeholder="1.00"></div>
-      <div class="field"><label>Redox (mV)</label><input type="number" id="m-mv" step="1" placeholder="695"></div>
+      <div class="field"><label for="m-date" data-t="lbl_date">Datum</label><input type="date" id="m-date"></div>
+      <div class="field"><label for="m-time" data-t="lbl_time">Uhrzeit</label><input type="time" id="m-time"></div>
+      <div class="field"><label for="m-temp" data-t="lbl_temp">Temp (°C)</label><input type="number" id="m-temp" step="0.1" placeholder="22.5"></div>
+      <div class="field"><label for="m-ph">pH</label><input type="number" id="m-ph" step="0.01" placeholder="7.40"></div>
+      <div class="field"><label for="m-cl" data-t="lbl_cl">Chlor (mg/l)</label><input type="number" id="m-cl" step="0.01" placeholder="1.00"></div>
+      <div class="field"><label for="m-mv">Redox (mV)</label><input type="number" id="m-mv" step="1" placeholder="695"></div>
       <div class="field" style="align-self:end">
         <button class="btn btn-p" onclick="addEntry()">+ <span data-t="btn_save">Speichern</span></button>
       </div>
@@ -409,8 +409,8 @@ footer a{color:var(--self-teal);text-decoration:none}
     <div class="dose-block" style="border-color:var(--self-red)">
       <h3 style="color:var(--self-red)" data-t="d_phm_title">pH-MINUS (SENKER)</h3>
       <div class="g2">
-        <div class="field"><label data-t="d_cur">Aktueller Wert</label><input type="number" id="d-ph-cur" step="0.01" value="7.65" oninput="calcDose()"></div>
-        <div class="field"><label data-t="d_tgt">Zielwert</label><input type="number" id="d-ph-tgt" step="0.01" value="7.4" oninput="calcDose()"></div>
+        <div class="field"><label for="d-ph-cur" data-t="d_cur">Aktueller Wert</label><input type="number" id="d-ph-cur" step="0.01" value="7.65" oninput="calcDose()"></div>
+        <div class="field"><label for="d-ph-tgt" data-t="d_tgt">Zielwert</label><input type="number" id="d-ph-tgt" step="0.01" value="7.4" oninput="calcDose()"></div>
       </div>
       <div class="dose-res" id="r-phm">–</div>
       <div class="dose-hint" data-t="d_phm_hint">Abends, in kleinen Mengen, 30 Min Pumpe laufen lassen</div>
@@ -419,8 +419,8 @@ footer a{color:var(--self-teal);text-decoration:none}
     <div class="dose-block" style="border-color:var(--self-blue)">
       <h3 style="color:var(--self-blue)" data-t="d_php_title">pH-PLUS (HEBER)</h3>
       <div class="g2">
-        <div class="field"><label data-t="d_cur">Aktueller Wert</label><input type="number" id="d-php-cur" step="0.01" value="7.0" oninput="calcDose()"></div>
-        <div class="field"><label data-t="d_tgt">Zielwert</label><input type="number" id="d-php-tgt" step="0.01" value="7.4" oninput="calcDose()"></div>
+        <div class="field"><label for="d-php-cur" data-t="d_cur">Aktueller Wert</label><input type="number" id="d-php-cur" step="0.01" value="7.0" oninput="calcDose()"></div>
+        <div class="field"><label for="d-php-tgt" data-t="d_tgt">Zielwert</label><input type="number" id="d-php-tgt" step="0.01" value="7.4" oninput="calcDose()"></div>
       </div>
       <div class="dose-res" id="r-php">–</div>
       <div class="dose-hint" data-t="d_php_hint">In kleinen Portionen, je 15 Min warten</div>
@@ -429,8 +429,8 @@ footer a{color:var(--self-teal);text-decoration:none}
     <div class="dose-block" style="border-color:var(--self-teal)">
       <h3 style="color:var(--self-teal-bright)" data-t="d_cl_title">CHLOR – SCHNELLCHLOR-GRANULAT</h3>
       <div class="g2">
-        <div class="field"><label data-t="d_cl_cur">Aktuell (mg/l)</label><input type="number" id="d-cl-cur" step="0.01" value="0.25" oninput="calcDose()"></div>
-        <div class="field"><label data-t="d_cl_tgt">Ziel (mg/l)</label><input type="number" id="d-cl-tgt" step="0.01" value="1.0" oninput="calcDose()"></div>
+        <div class="field"><label for="d-cl-cur" data-t="d_cl_cur">Aktuell (mg/l)</label><input type="number" id="d-cl-cur" step="0.01" value="0.25" oninput="calcDose()"></div>
+        <div class="field"><label for="d-cl-tgt" data-t="d_cl_tgt">Ziel (mg/l)</label><input type="number" id="d-cl-tgt" step="0.01" value="1.0" oninput="calcDose()"></div>
       </div>
       <div class="dose-res" id="r-cl">–</div>
       <div class="dose-hint" data-t="d_cl_hint">Abends einstreuen, Pumpe mind. 2h laufen lassen</div>
@@ -452,7 +452,7 @@ footer a{color:var(--self-teal);text-decoration:none}
     </div>
 
     <div class="field" style="margin-top:6px">
-      <label data-t="pump_rate_lbl">Pumpenleistung (m³/h)</label>
+      <label for="pump-rate" data-t="pump_rate_lbl">Pumpenleistung (m³/h)</label>
       <input type="number" id="pump-rate" step="0.5" min="0" placeholder="8" oninput="calcPump();saveData()">
     </div>
     <div class="dose-hint" data-t="pump_rate_hint">Förderleistung deiner Pumpe – steht auf dem Typenschild oder im Datenblatt.</div>
@@ -470,7 +470,7 @@ footer a{color:var(--self-teal);text-decoration:none}
     <div class="dose-block" style="border-color:var(--self-blue)">
       <h3 style="color:var(--self-blue)" data-t="pump_temp_res_lbl">Nach Wassertemperatur (Temp ÷ 2)</h3>
       <div class="field">
-        <label data-t="pump_temp_lbl">Wassertemperatur (°C)</label>
+        <label for="pump-temp" data-t="pump_temp_lbl">Wassertemperatur (°C)</label>
         <input type="number" id="pump-temp" step="0.5" min="0" placeholder="26" oninput="calcPump()">
       </div>
       <div class="dose-res" id="r-pumptemp">–</div>
@@ -485,7 +485,7 @@ footer a{color:var(--self-teal);text-decoration:none}
   </div>
 </div>
 
-</div><!-- /content -->
+</main><!-- /content -->
 
 <div id="toast"></div>
 
