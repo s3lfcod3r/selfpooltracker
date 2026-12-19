@@ -1875,6 +1875,11 @@ document.addEventListener('DOMContentLoaded', async()=>{
     applyTr();onShape();calcVol();renderTable();prefillPumpTemp();calcPump();
   }
   updateFB();
+
+  // Service Worker registrieren (App-Shell offline faehig machen)
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  }
 });
 </script>
 <script src="legal.js"></script>
