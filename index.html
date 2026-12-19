@@ -81,14 +81,14 @@ header{background:var(--self-bg-1);border-bottom:1px solid var(--self-line-stron
 
 /* ── Nav ────────────────────────────────────────────────── */
 nav{display:flex;background:var(--self-bg-1);border-bottom:1px solid var(--self-line);padding:0 20px;gap:2px}
-nav button{background:none;border:none;padding:10px 16px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--self-text-3);border-bottom:2px solid transparent;transition:.2s;font-family:var(--self-font-sans)}
+nav button{background:none;border:none;padding:12px 16px;min-height:44px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--self-text-3);border-bottom:2px solid transparent;transition:.2s;font-family:var(--self-font-sans)}
 nav button.active{color:var(--self-teal);border-bottom-color:var(--self-teal)}
 nav button:hover:not(.active){color:var(--self-text-2)}
 
 /* ── File bar ───────────────────────────────────────────── */
 #file-bar{display:flex;align-items:center;gap:10px;background:var(--self-bg-2);border-bottom:1px solid var(--self-yellow);padding:7px 20px;font-size:.78rem;color:var(--self-yellow);flex-wrap:wrap}
 #file-bar.ok{border-bottom-color:var(--self-teal-deep);color:var(--self-teal-bright)}
-.fb-btn{border:1px solid currentColor;border-radius:var(--self-r-sm);padding:4px 12px;font-size:.74rem;font-weight:700;cursor:pointer;background:transparent;color:var(--self-teal);font-family:var(--self-font-sans);transition:.15s}
+.fb-btn{border:1px solid currentColor;border-radius:var(--self-r-sm);padding:10px 14px;min-height:44px;font-size:.74rem;font-weight:700;cursor:pointer;background:transparent;color:var(--self-teal);font-family:var(--self-font-sans);transition:.15s}
 .fb-btn:hover{background:var(--self-teal);color:#fff;border-color:var(--self-teal)}
 .fb-btn-save{color:var(--self-green)}
 .fb-btn-save:hover{background:var(--self-green);border-color:var(--self-green)}
@@ -115,7 +115,7 @@ nav button:hover:not(.active){color:var(--self-text-2)}
   .header-r{gap:8px}
   .vol-pill{padding:3px 10px;font-size:.72rem}
   nav{padding:0 10px}
-  nav button{padding:10px 12px;font-size:.78rem}
+  nav button{padding:12px 12px;min-height:44px;font-size:.78rem}
   /* Idealwerte: lange Hinweis-Spalte ausblenden, Rest passt aufs Display */
   .rtable{font-size:.74rem}
   .rtable th:last-child,.rtable td:last-child{display:none}
@@ -148,7 +148,7 @@ nav button:hover:not(.active){color:var(--self-text-2)}
 /* ── Buttons ────────────────────────────────────────────── */
 .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:var(--self-r-sm);padding:8px 16px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:var(--self-font-sans);transition:.15s}
 .btn-p{background:var(--self-teal);color:#fff}.btn-p:hover{background:var(--self-teal-bright)}
-.btn-del{background:transparent;border:1px solid var(--self-red);color:var(--self-red);padding:4px 9px;font-size:.72rem}
+.btn-del{background:transparent;border:1px solid var(--self-red);color:var(--self-red);padding:10px 14px;min-height:44px;min-width:44px;font-size:.72rem}
 .btn-del:hover{background:var(--self-red);color:#fff}
 .btn-csv{background:transparent;border:1px solid var(--self-line-strong);color:var(--self-text-3)}.btn-csv:hover{border-color:var(--self-teal);color:var(--self-teal)}
 
