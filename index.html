@@ -249,11 +249,11 @@ footer a{color:var(--self-teal);text-decoration:none}
 </header>
 
 <!-- ── NAV ─────────────────────────────────────────────────── -->
-<nav>
-  <button class="active" onclick="showTab('t-pool',this)" data-t="nav_pool">⚙ Poolinfo</button>
-  <button onclick="showTab('t-meas',this)" data-t="nav_meas">📋 Messwerte</button>
-  <button onclick="showTab('t-dose',this)" data-t="nav_dose">💊 Dosierung</button>
-  <button onclick="showTab('t-pump',this)" data-t="nav_pump">🔄 Umwälzung</button>
+<nav role="tablist" aria-label="Bereiche">
+  <button class="active" role="tab" aria-selected="true" aria-controls="t-pool" id="tab-t-pool" onclick="showTab('t-pool',this)" data-t="nav_pool">⚙ Poolinfo</button>
+  <button role="tab" aria-selected="false" aria-controls="t-meas" id="tab-t-meas" onclick="showTab('t-meas',this)" data-t="nav_meas">📋 Messwerte</button>
+  <button role="tab" aria-selected="false" aria-controls="t-dose" id="tab-t-dose" onclick="showTab('t-dose',this)" data-t="nav_dose">💊 Dosierung</button>
+  <button role="tab" aria-selected="false" aria-controls="t-pump" id="tab-t-pump" onclick="showTab('t-pump',this)" data-t="nav_pump">🔄 Umwälzung</button>
 </nav>
 
 <!-- ── FILE BAR ────────────────────────────────────────────── -->
@@ -269,7 +269,7 @@ footer a{color:var(--self-teal);text-decoration:none}
 <main class="content">
 
 <!-- ══════════════════════ TAB: POOL INFO ══════════════════════ -->
-<div id="t-pool" class="tab active">
+<div id="t-pool" class="tab active" role="tabpanel" aria-labelledby="tab-t-pool">
 
   <div class="card">
     <div class="ct"><span class="ac">⚙</span> <span data-t="pool_config">POOL-KONFIGURATION</span></div>
@@ -340,7 +340,7 @@ footer a{color:var(--self-teal);text-decoration:none}
 </div>
 
 <!-- ══════════════════════ TAB: MESSWERTE ══════════════════════ -->
-<div id="t-meas" class="tab">
+<div id="t-meas" class="tab" role="tabpanel" aria-labelledby="tab-t-meas">
 
   <div class="card">
     <div class="ct"><span class="ac">➕</span> <span data-t="meas_add">NEUER MESSWERT</span></div>
@@ -355,7 +355,7 @@ footer a{color:var(--self-teal);text-decoration:none}
         <button class="btn btn-p" onclick="addEntry()">+ <span data-t="btn_save">Speichern</span></button>
       </div>
     </div>
-    <div id="m-err" style="color:var(--self-red);font-size:.76rem;margin-top:8px;display:none"></div>
+    <div id="m-err" role="alert" aria-live="assertive" style="color:var(--self-red);font-size:.76rem;margin-top:8px;display:none"></div>
   </div>
 
   <div class="card">
@@ -398,7 +398,7 @@ footer a{color:var(--self-teal);text-decoration:none}
 </div>
 
 <!-- ══════════════════════ TAB: DOSIERUNG ══════════════════════ -->
-<div id="t-dose" class="tab">
+<div id="t-dose" class="tab" role="tabpanel" aria-labelledby="tab-t-dose">
   <div class="card">
     <div class="ct"><span class="ac">💊</span> <span data-t="dose_title">DOSIERUNGSRECHNER</span></div>
     <div class="info-box">
@@ -443,7 +443,7 @@ footer a{color:var(--self-teal);text-decoration:none}
   </div>
 </div>
 
-<div id="t-pump" class="tab">
+<div id="t-pump" class="tab" role="tabpanel" aria-labelledby="tab-t-pump">
   <div class="card">
     <div class="ct"><span class="ac">🔄</span> <span data-t="pump_title">UMWÄLZ-RECHNER</span></div>
     <div class="info-box">
@@ -487,7 +487,7 @@ footer a{color:var(--self-teal);text-decoration:none}
 
 </main><!-- /content -->
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <a href="https://github.com/s3lfcod3r/selfpooltracker" target="_blank" rel="noopener">GitHub</a>
@@ -1544,9 +1544,10 @@ function buildRec(ps,cs,ms,pv,cv,mv,vol) {
 ═══════════════════════════════════════════════════════════ */
 function showTab(id, btn) {
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');});
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
   if(id==='t-dose') calcDose();
   if(id==='t-pump'){ prefillPumpTemp(); calcPump(); }
 }
