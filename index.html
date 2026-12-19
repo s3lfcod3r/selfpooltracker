@@ -215,6 +215,10 @@ footer a{color:var(--self-teal);text-decoration:none}
 .self-kofi:hover,.self-kofi:focus-visible{opacity:1;color:#FF5E5B;border-color:#FF5E5B}
 .self-kofi svg{width:19px;height:19px}
 @media print{.self-kofi{display:none}}
+/* Bewegungsempfindlichkeit respektieren */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 
 </style>
 </head>
@@ -556,7 +560,7 @@ de:{
   r_cl:'{g} g Schnellchlor zugeben', r_cl_no:'Chlorgehalt ausreichend',
   r_shock:'Schockchlor: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Gespeichert', toast_load:'✓ Daten geladen',
-  toast_import:'✓ Backup eingelesen', toast_import_err:'⚠ Keine gültige Backup-Datei',
+  toast_import:'✓ Backup eingelesen', toast_import_err:'⚠ Keine gültige Backup-Datei', toast_csv_empty:'⚠ Keine Messwerte zum Exportieren',
   toast_new:'✓ Neue Datei erstellt', toast_err:'⚠ Speichern fehlgeschlagen',
   dlg_open:'Hast du bereits eine pool_daten.json?\n\nOK = Bestehende öffnen\nAbbrechen = Neue erstellen',
   dlg_del:'Eintrag löschen?',
@@ -632,7 +636,7 @@ en:{
   r_cl:'Add {g} g quick chlorine', r_cl_no:'Chlorine sufficient',
   r_shock:'Shock: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Saved', toast_load:'✓ Data loaded',
-  toast_import:'✓ Backup imported', toast_import_err:'⚠ Not a valid backup file',
+  toast_import:'✓ Backup imported', toast_import_err:'⚠ Not a valid backup file', toast_csv_empty:'⚠ No measurements to export',
   toast_new:'✓ New file created', toast_err:'⚠ Save failed',
   dlg_open:'Do you have an existing pool_data.json?\n\nOK = Open existing\nCancel = Create new',
   dlg_del:'Delete this entry?',
@@ -708,7 +712,7 @@ fr:{
   r_cl:'Ajouter {g} g de chlore rapide', r_cl_no:'Chlore suffisant',
   r_shock:'Choc : {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Enregistré', toast_load:'✓ Données chargées',
-  toast_import:'✓ Sauvegarde importée', toast_import_err:'⚠ Fichier de sauvegarde non valide',
+  toast_import:'✓ Sauvegarde importée', toast_import_err:'⚠ Fichier de sauvegarde non valide', toast_csv_empty:'⚠ Aucune mesure à exporter',
   toast_new:'✓ Nouveau fichier créé', toast_err:'⚠ Échec de l\'enregistrement',
   dlg_open:'Avez-vous un fichier pool_data.json existant ?\n\nOK = Ouvrir l\'existant\nAnnuler = Créer un nouveau',
   dlg_del:'Supprimer cette entrée ?',
@@ -784,7 +788,7 @@ es:{
   r_cl:'Añade {g} g de cloro rápido', r_cl_no:'Cloro suficiente',
   r_shock:'Choque: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Guardado', toast_load:'✓ Datos cargados',
-  toast_import:'✓ Copia de seguridad importada', toast_import_err:'⚠ No es un archivo de copia de seguridad válido',
+  toast_import:'✓ Copia de seguridad importada', toast_import_err:'⚠ No es un archivo de copia de seguridad válido', toast_csv_empty:'⚠ No hay mediciones para exportar',
   toast_new:'✓ Archivo nuevo creado', toast_err:'⚠ Error al guardar',
   dlg_open:'¿Ya tienes un pool_data.json?\n\nAceptar = Abrir existente\nCancelar = Crear nuevo',
   dlg_del:'¿Eliminar esta entrada?',
@@ -860,7 +864,7 @@ it:{
   r_cl:'Aggiungi {g} g di cloro rapido', r_cl_no:'Cloro sufficiente',
   r_shock:'Shock: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Salvato', toast_load:'✓ Dati caricati',
-  toast_import:'✓ Backup importato', toast_import_err:'⚠ File di backup non valido',
+  toast_import:'✓ Backup importato', toast_import_err:'⚠ File di backup non valido', toast_csv_empty:'⚠ Nessuna misurazione da esportare',
   toast_new:'✓ Nuovo file creato', toast_err:'⚠ Salvataggio non riuscito',
   dlg_open:'Hai già un pool_data.json esistente?\n\nOK = Apri esistente\nAnnulla = Crea nuovo',
   dlg_del:'Eliminare questa voce?',
@@ -936,7 +940,7 @@ nl:{
   r_cl:'Voeg {g} g snelchloor toe', r_cl_no:'Chloor voldoende',
   r_shock:'Shock: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Opgeslagen', toast_load:'✓ Gegevens geladen',
-  toast_import:'✓ Back-up geïmporteerd', toast_import_err:'⚠ Geen geldig back-upbestand',
+  toast_import:'✓ Back-up geïmporteerd', toast_import_err:'⚠ Geen geldig back-upbestand', toast_csv_empty:'⚠ Geen metingen om te exporteren',
   toast_new:'✓ Nieuw bestand aangemaakt', toast_err:'⚠ Opslaan mislukt',
   dlg_open:'Heb je een bestaand pool_data.json?\n\nOK = Bestaand openen\nAnnuleren = Nieuw aanmaken',
   dlg_del:'Deze vermelding verwijderen?',
@@ -1012,7 +1016,7 @@ pl:{
   r_cl:'Dodaj {g} g chloru szybkiego', r_cl_no:'Chloru wystarczająco',
   r_shock:'Szok: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Zapisano', toast_load:'✓ Dane wczytane',
-  toast_import:'✓ Kopia zaimportowana', toast_import_err:'⚠ Nieprawidłowy plik kopii',
+  toast_import:'✓ Kopia zaimportowana', toast_import_err:'⚠ Nieprawidłowy plik kopii', toast_csv_empty:'⚠ Brak pomiarów do eksportu',
   toast_new:'✓ Utworzono nowy plik', toast_err:'⚠ Zapis nieudany',
   dlg_open:'Czy masz istniejący plik pool_data.json?\n\nOK = Otwórz istniejący\nAnuluj = Utwórz nowy',
   dlg_del:'Usunąć ten wpis?',
@@ -1088,7 +1092,7 @@ pt:{
   r_cl:'Adicionar {g} g de cloro rápido', r_cl_no:'Cloro suficiente',
   r_shock:'Choque: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Guardado', toast_load:'✓ Dados carregados',
-  toast_import:'✓ Cópia de segurança importada', toast_import_err:'⚠ Não é um ficheiro de cópia válido',
+  toast_import:'✓ Cópia de segurança importada', toast_import_err:'⚠ Não é um ficheiro de cópia válido', toast_csv_empty:'⚠ Sem medições para exportar',
   toast_new:'✓ Novo ficheiro criado', toast_err:'⚠ Falha ao guardar',
   dlg_open:'Já tem um pool_data.json?\n\nOK = Abrir existente\nCancelar = Criar novo',
   dlg_del:'Eliminar este registo?',
@@ -1164,7 +1168,7 @@ sv:{
   r_cl:'Tillsätt {g} g snabbklor', r_cl_no:'Klor tillräckligt',
   r_shock:'Chock: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Sparat', toast_load:'✓ Data inläst',
-  toast_import:'✓ Säkerhetskopia importerad', toast_import_err:'⚠ Inte en giltig säkerhetskopia',
+  toast_import:'✓ Säkerhetskopia importerad', toast_import_err:'⚠ Inte en giltig säkerhetskopia', toast_csv_empty:'⚠ Inga mätningar att exportera',
   toast_new:'✓ Ny fil skapad', toast_err:'⚠ Sparandet misslyckades',
   dlg_open:'Har du en befintlig pool_data.json?\n\nOK = Öppna befintlig\nAvbryt = Skapa ny',
   dlg_del:'Radera denna post?',
@@ -1240,7 +1244,7 @@ da:{
   r_cl:'Tilsæt {g} g hurtigklor', r_cl_no:'Klor tilstrækkeligt',
   r_shock:'Chok: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Gemt', toast_load:'✓ Data indlæst',
-  toast_import:'✓ Backup importeret', toast_import_err:'⚠ Ikke en gyldig backup-fil',
+  toast_import:'✓ Backup importeret', toast_import_err:'⚠ Ikke en gyldig backup-fil', toast_csv_empty:'⚠ Ingen målinger at eksportere',
   toast_new:'✓ Ny fil oprettet', toast_err:'⚠ Lagring mislykkedes',
   dlg_open:'Har du en eksisterende pool_data.json?\n\nOK = Åbn eksisterende\nAnnuller = Opret ny',
   dlg_del:'Slet denne post?',
@@ -1316,7 +1320,7 @@ cs:{
   r_cl:'Přidejte {g} g rychlého chlóru', r_cl_no:'Chlóru je dostatek',
   r_shock:'Šok: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Uloženo', toast_load:'✓ Data načtena',
-  toast_import:'✓ Záloha importována', toast_import_err:'⚠ Neplatný soubor zálohy',
+  toast_import:'✓ Záloha importována', toast_import_err:'⚠ Neplatný soubor zálohy', toast_csv_empty:'⚠ Žádná měření k exportu',
   toast_new:'✓ Nový soubor vytvořen', toast_err:'⚠ Uložení se nezdařilo',
   dlg_open:'Máte existující pool_data.json?\n\nOK = Otevřít existující\nZrušit = Vytvořit nový',
   dlg_del:'Smazat tento záznam?',
@@ -1392,7 +1396,7 @@ el:{
   r_cl:'Προσθέστε {g} g ταχείας χλωρίωσης', r_cl_no:'Επαρκές χλώριο',
   r_shock:'Σοκ: {g} g  (20 g × {m3} m³)',
   toast_saved:'✓ Αποθηκεύτηκε', toast_load:'✓ Τα δεδομένα φορτώθηκαν',
-  toast_import:'✓ Το αντίγραφο ασφαλείας εισήχθη', toast_import_err:'⚠ Μη έγκυρο αρχείο αντιγράφου ασφαλείας',
+  toast_import:'✓ Το αντίγραφο ασφαλείας εισήχθη', toast_import_err:'⚠ Μη έγκυρο αρχείο αντιγράφου ασφαλείας', toast_csv_empty:'⚠ Δεν υπάρχουν μετρήσεις για εξαγωγή',
   toast_new:'✓ Δημιουργήθηκε νέο αρχείο', toast_err:'⚠ Η αποθήκευση απέτυχε',
   dlg_open:'Έχετε ήδη ένα αρχείο pool_data.json;\n\nOK = Άνοιγμα υπάρχοντος\nΆκυρο = Δημιουργία νέου',
   dlg_del:'Διαγραφή αυτής της καταχώρισης;',
@@ -1693,7 +1697,7 @@ function calcPump(){
    CSV EXPORT
 ═══════════════════════════════════════════════════════════ */
 function exportCSV() {
-  if(!measurements.length){alert('No data.');return;}
+  if(!measurements.length){toast(t('toast_csv_empty'),true);return;}
   const h='Date;Time;Temp;pH;Chlorine (mg/l);Redox (mV);pH Status;Cl Status;MV Status;Volume (L)\n';
   const rows=measurements.map(m=>{
     return[m.date,m.time??'',m.temp??'',m.ph??'',m.cl??'',m.mv??'',
@@ -1749,7 +1753,11 @@ function importBackup(input) {
 /* ═══════════════════════════════════════════════════════════
    FILE SYSTEM (IndexedDB + File System Access API)
 ═══════════════════════════════════════════════════════════ */
-function openDB(){return new Promise((r,e)=>{const q=indexedDB.open('selfpool_db',1);q.onupgradeneeded=ev=>ev.target.result.createObjectStore('s');q.onsuccess=ev=>r(ev.target.result);q.onerror=e;});}
+let _dbPromise=null;
+function openDB(){
+  if(!_dbPromise) _dbPromise=new Promise((r,e)=>{const q=indexedDB.open('selfpool_db',1);q.onupgradeneeded=ev=>ev.target.result.createObjectStore('s');q.onsuccess=ev=>r(ev.target.result);q.onerror=e;});
+  return _dbPromise;
+}
 async function idbGet(k){const db=await openDB();return new Promise((r,e)=>{const q=db.transaction('s','readonly').objectStore('s').get(k);q.onsuccess=ev=>r(ev.target.result);q.onerror=e;});}
 async function idbSet(k,v){const db=await openDB();return new Promise((r,e)=>{const tx=db.transaction('s','readwrite');tx.objectStore('s').put(v,k);tx.oncomplete=r;tx.onerror=e;});}
 
@@ -1803,7 +1811,7 @@ async function writeFile(){
   if(!fileHandle) return true;
   try{
     const w=await fileHandle.createWritable();
-    await w.write(JSON.stringify({pool:poolCfg(),measurements,lang},null,2));
+    await w.write(JSON.stringify({_app:'selfpooltracker',_v:1,pool:poolCfg(),measurements,lang},null,2));
     await w.close();
     return true;
   }catch(e){ toast(t('toast_err'),true); return false; }
