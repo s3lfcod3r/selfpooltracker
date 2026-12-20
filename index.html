@@ -1524,6 +1524,11 @@ const phS = v => v>=7.2&&v<=7.6?'ok':v<7.0||v>7.8?'crit':'warn';
 const clS = v => v>=0.5&&v<=1.5?'ok':v<0.2||v>3.0?'crit':'warn';
 const mvS = v => v>=650&&v<=750?'ok':v<600||v>800?'crit':'warn';
 
+// HTML-Escaping fuer Werte, die per innerHTML in den Tabellen-Body geschrieben
+// werden (renderTable). Die Import-Whitelist in applyData() bleibt die erste
+// Verteidigungslinie — das ist die zweite (defense in depth).
+const ESC_MAP = {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'};
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ESC_MAP[c]); }
 function badge(s) {
   return `<span class="badge b-${s}">${t('st_'+{ok:'ok',warn:'check',crit:'crit'}[s])}</span>`;
 }
@@ -1602,15 +1607,15 @@ function renderTable() {
     const ps=haP?phS(m.ph):null, cs=haC?clS(m.cl):null, ms=haM?mvS(m.mv):null;
     const [oc,ok]=[ps,cs,ms].filter(Boolean).length ? overall(ps||'ok',cs||'ok',ms||'ok') : ['',''];
     const ds=m.date?new Date(m.date+'T12:00:00').toLocaleDateString('de-DE'):'–';
-    const ts=m.time?`<br><span style="color:var(--self-text-3);font-size:.68rem">${m.time}</span>`:'';
+    const ts=m.time?`<br><span style="color:var(--self-text-3);font-size:.68rem">${esc(m.time)}</span>`:'';
     const vol=m.vol||poolVol;
     const rec=(haP||haC||haM)?buildRec(ps||'ok',cs||'ok',ms||'ok',m.ph,m.cl,m.mv,vol):'–';
     return `<tr>
       <td class="dc" data-label="${t('col_date')}">${ds}${ts}</td>
-      <td data-label="${t('col_temp')}">${m.temp!=null?m.temp+' °C':'<span class="dash">–</span>'}</td>
-      <td data-label="pH">${haP?m.ph.toFixed(2):'<span class="dash">–</span>'}</td>
-      <td data-label="${t('col_cl')}">${haC?m.cl.toFixed(2)+' mg/l':'<span class="dash">–</span>'}</td>
-      <td data-label="Redox">${haM?Math.round(m.mv)+' mV':'<span class="dash">–</span>'}</td>
+      <td data-label="${t('col_temp')}">${m.temp!=null?esc(m.temp)+' °C':'<span class="dash">–</span>'}</td>
+      <td data-label="pH">${haP?esc(m.ph.toFixed(2)):'<span class="dash">–</span>'}</td>
+      <td data-label="${t('col_cl')}">${haC?esc(m.cl.toFixed(2))+' mg/l':'<span class="dash">–</span>'}</td>
+      <td data-label="Redox">${haM?esc(Math.round(m.mv))+' mV':'<span class="dash">–</span>'}</td>
       <td data-label="${t('col_ph_s')}">${ps?badge(ps):'<span class="dash">–</span>'}</td>
       <td data-label="${t('col_cl_s')}">${cs?badge(cs):'<span class="dash">–</span>'}</td>
       <td data-label="${t('col_mv_s')}">${ms?badge(ms):'<span class="dash">–</span>'}</td>

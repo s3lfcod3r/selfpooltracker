@@ -4,6 +4,16 @@ Newest version first. Source: Git tags of this repo.
 Neueste Version zuerst. Quelle: Git-Tags dieses Repos.
 
 ---
+## 1.3.2 · Dezember 2026
+- 🇬🇧 **Security & robustness fixes:**
+  - 🛡️ **WebView hardened** (Android): only the bundled `index.html` stays in the WebView, all other navigations open in the system browser; `allowContentAccess=false`, Safe Browsing enabled.
+  - 🔐 **App backup disabled** (`allowBackup=false`) — the app has its own JSON backup; Android's backup is no longer needed.
+  - 🧼 **Second defense line against HTML injection:** measurement values are escaped (`esc()`) before being written into the table.
+- 🇩🇪 **Sicherheits- & Robustheits-Fixes:**
+  - 🛡️ **WebView gehärtet** (Android): nur das gebündelte `index.html` bleibt in der WebView, alle anderen Navigationen öffnen im System-Browser; `allowContentAccess=false`, Safe Browsing aktiv.
+  - 🔐 **App-Backup deaktiviert** (`allowBackup=false`) — die App hat ihr eigenes JSON-Backup; das Android-Backup ist nicht nötig.
+  - 🧼 **Zweite Verteidigungslinie gegen HTML-Injection:** Messwerte werden vor dem Schreiben in die Tabelle geesct (`esc()`).
+
 ## 1.3.0 · August 2026
 - 🇬🇧 **Audit sweep: 10 fixes** — data integrity, robustness, accessibility and performance.
   - 🐛 **Data integrity:** empty measurement fields no longer reappear as „0 = CRITICAL" (with fake dosing advice) after reload — empty values now stay empty. Also fixes CSV export showing wrong statuses for those entries.
