@@ -4,6 +4,14 @@ Newest version first. Source: Git tags of this repo.
 Neueste Version zuerst. Quelle: Git-Tags dieses Repos.
 
 ---
+## 1.3.4 · Dezember 2026
+- 🇬🇧 **Repository cleanup:**
+  - Normalized `index.html` and the Android app copy to LF line endings without changing the content.
+  - Updated the version information.
+- 🇩🇪 **Repository-Pflege:**
+  - `index.html` und die App-Kopie auf LF-Zeilenenden umgestellt, ohne den Inhalt zu ändern.
+  - Versionsangaben aktualisiert.
+
 ## 1.3.3 · Dezember 2026
 - 🇬🇧 **Repository housekeeping:**
   - Added `.gitattributes` to keep LF line endings for text files and leave binary files unchanged.
