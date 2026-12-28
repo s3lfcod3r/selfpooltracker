@@ -4,6 +4,14 @@ Newest version first. Source: Git tags of this repo.
 Neueste Version zuerst. Quelle: Git-Tags dieses Repos.
 
 ---
+## 1.3.3 · Dezember 2026
+- 🇬🇧 **Repository housekeeping:**
+  - Added `.gitattributes` to keep LF line endings for text files and leave binary files unchanged.
+  - Updated the version information in the README and Android project.
+- 🇩🇪 **Repository-Pflege:**
+  - `.gitattributes` ergänzt, damit Textdateien einheitlich mit LF-Zeilenenden bleiben und Binärdateien unverändert bleiben.
+  - Versionsangaben in der README und im Android-Projekt aktualisiert.
+
 ## 1.3.2 · Dezember 2026
 - 🇬🇧 **Security & robustness fixes:**
   - 🛡️ **WebView hardened** (Android): only the bundled `index.html` stays in the WebView, all other navigations open in the system browser; `allowContentAccess=false`, Safe Browsing enabled.

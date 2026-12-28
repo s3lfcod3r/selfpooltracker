@@ -6,7 +6,7 @@
 *Pool-Wasserwerte direkt im Browser tracken — pH, Chlor, Redox & Temperatur mit Ampel-Status und Dosierempfehlung. Kein Server, keine Cloud, kein Konto.*
 
 [![Website](https://img.shields.io/badge/live-pool.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://pool.selfcoder.de)
-![Version](https://img.shields.io/badge/version-1.2.0-33A78C)
+![Version](https://img.shields.io/badge/version-1.3.3-33A78C)
 ![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)
 ![Web](https://img.shields.io/badge/web-single--file%20HTML-43D3AD)
 ![App](https://img.shields.io/badge/android-WebView-9DBDD0)
